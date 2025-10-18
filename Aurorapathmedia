@@ -1,0 +1,51 @@
+{
+  "name": "chronicles-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "14.2.4",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "lucide-react": "0.453.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "10.4.19",
+    "postcss": "8.4.38",
+    "tailwindcss": "3.4.3"
+  }
+}
+module.exports = { plugins: { tailwindcss: {}, autoprefixer: {} } };
+# Chronicles of the Arcane — Next.js site
+
+Install: npm i
+Dev: npm run dev
+Deploy: vercel
+
+/** @type {import('tailwindcss').Config} */
+module.exports = { content: ["./app/**/*.{js,jsx,ts,tsx}"], theme: { extend: {} }, plugins: [] };
+/** @type {import('next').NextConfig} */
+const securityHeaders = [
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "geolocation=(), microphone=(), camera=()" },
+  { key: "Content-Security-Policy", value: [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' vercel.live https://challenges.cloudflare.com",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: https:",
+      "font-src 'self' data:",
+      "connect-src 'self' https:",
+      "frame-ancestors 'none'",
+      "base-uri 'self'",
+      "form-action 'self' https://*.convertkit.com https://*.mailchimp.com"
+    ].join("; ")
+  },
+];
+export default { async headers() { return [{ source: "/(.*)", headers: securityHeaders }]; } };
